@@ -1,0 +1,350 @@
+
+/* =========================================
+   MYTURN - NOTIFICATION SYSTEM
+   Student portal styling
+========================================= */
+
+.bell-wrap {
+  position: relative;
+}
+
+/* Notification bell */
+.bell-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.bell-btn:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.bell-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* Notification dropdown */
+.bell-menu {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: min(380px, 92vw);
+  max-height: 480px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: 0 16px 45px rgba(15, 35, 65, 0.16);
+  z-index: 100;
+  overflow: hidden;
+  animation: notifDropdownIn 0.18s ease-out;
+}
+
+@keyframes notifDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.bell-head strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.bell-foot {
+  padding: 14px;
+  text-align: center;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.bell-foot a {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bell-foot a:hover {
+  text-decoration: underline;
+}
+
+.bell-empty {
+  padding: 30px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Notification list */
+.notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bell-menu .notif-list {
+  overflow-y: auto;
+}
+
+.notif-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  font: inherit;
+  transition: background 0.18s ease;
+}
+
+.notif-item:hover {
+  background: var(--bg);
+}
+
+.notif-item.unread {
+  background: color-mix(
+    in srgb,
+    var(--brand-soft) 65%,
+    var(--surface)
+  );
+}
+
+.notif-item.unread::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--brand);
+}
+
+.notif-item .t {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.notif-item .m {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.notif-item .time {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Full notifications page */
+.notif-page {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.notif-page .notif-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(20, 40, 70, 0.045);
+}
+
+.notif-page .notif-item {
+  padding: 20px 22px;
+}
+
+.notif-page .notif-item:last-child {
+  border-bottom: 0;
+}
+
+.notif-page .notif-item .t {
+  font-size: 15px;
+}
+
+.notif-page .notif-item .m {
+  font-size: 13.5px;
+  max-width: 760px;
+}
+
+.notif-page .notif-item .time {
+  font-size: 12px;
+}
+
+/* QR scanner */
+.qr-video {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  border-radius: 14px;
+  background: #101828;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+/* Verification result */
+.verify-result {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 17px 18px;
+  border: 1px solid;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.verify-valid {
+  background: color-mix(in srgb, var(--ok) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--ok) 38%, transparent);
+}
+
+.verify-warn {
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+}
+
+.verify-bad {
+  background: color-mix(in srgb, #e5484d 9%, var(--surface));
+  border-color: color-mix(in srgb, #e5484d 38%, transparent);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .bell-menu {
+    position: fixed;
+    top: 68px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: min(75vh, 520px);
+  }
+
+  .bell-head {
+    padding: 15px;
+  }
+
+  .notif-item {
+    padding: 14px 15px;
+  }
+
+  .notif-page .notif-item {
+    padding: 16px;
+  }
+
+  .notif-page .notif-list {
+    border-radius: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bell-menu {
+    animation: none;
+  }
+
+  .bell-btn,
+  .notif-item {
+    transition: none;
+  }
+}
+.notif-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.notif-view-all:hover {
+  background: var(--brand-soft);
+}
+
+.notif-view-all:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.notif-mark-read {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.notif-mark-read:hover:not(:disabled) {
+  background: var(--brand-soft);
+}
+
+.notif-mark-read:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

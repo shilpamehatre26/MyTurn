@@ -1,0 +1,63 @@
+ .public-info {
+  --pi-navy: #10294b;
+  --pi-blue: #1b4778;
+  --pi-gold: #c99a36;
+  --pi-ink: #182438;
+  --pi-muted: #607087;
+  --pi-line: #e2e8f0;
+  --pi-bg: #f5f7fb;
+  min-height: 100vh;
+  background: var(--pi-bg);
+  color: var(--pi-ink);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+.public-info * { box-sizing: border-box; }
+.public-info a { color: inherit; text-decoration: none; }
+.pi-container { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
+.pi-header { min-height: 76px; padding: 12px max(20px, calc((100% - 1160px)/2)); display:flex; align-items:center; justify-content:space-between; gap:24px; background:#fff; border-bottom:1px solid var(--pi-line); }
+.pi-brand { display:flex; align-items:center; gap:11px; color:var(--pi-navy); }
+.pi-brand > span:last-child { display:flex; flex-direction:column; line-height:1.2; }
+.pi-brand strong { font-size:18px; font-weight:800; }
+.pi-brand small { margin-top:4px; color:var(--pi-muted); font-size:11px; }
+.pi-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:#fff; background:var(--pi-navy); font-size:21px; font-weight:800; border-bottom:3px solid var(--pi-gold); }
+.pi-header nav { display:flex; align-items:center; gap:24px; color:var(--pi-muted); font-size:14px; font-weight:600; }
+.pi-header nav a:hover,.pi-footer a:hover { color:var(--pi-gold); }
+.pi-header .pi-login { display:inline-flex; align-items:center; gap:7px; padding:10px 15px; border-radius:9px; color:#fff; background:var(--pi-navy); }
+.pi-hero { padding:64px 0 58px; color:#fff; background:radial-gradient(500px 240px at 90% 0%,rgba(201,154,54,.28),transparent 70%),linear-gradient(125deg,var(--pi-navy),var(--pi-blue)); }
+.pi-eyebrow { color:#f0c76d; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; }
+.pi-hero h1 { max-width:780px; margin:14px 0 14px; color:#fff; font-size:clamp(32px,5vw,48px); line-height:1.12; letter-spacing:-.035em; font-weight:800; }
+.pi-hero p { max-width:760px; color:rgba(255,255,255,.82); font-size:17px; line-height:1.7; }
+.pi-content { flex:1; padding-top:42px; padding-bottom:60px; }
+.pi-panel { margin-bottom:18px; padding:26px 30px; border:1px solid var(--pi-line); border-radius:16px; background:#fff; box-shadow:0 8px 24px rgba(16,41,75,.04); }
+.pi-panel h2 { margin:0 0 12px; color:var(--pi-navy); font-size:20px; font-weight:750; }
+.pi-panel h3 { margin:0 0 8px; color:var(--pi-navy); font-size:16px; }
+.pi-panel p,.pi-panel li { color:var(--pi-muted); font-size:15px; line-height:1.75; }
+.pi-panel p + p { margin-top:12px; }
+.pi-panel ul { margin:10px 0 0; padding-left:22px; }
+.pi-panel li { padding:3px 0; list-style:disc; }
+.pi-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.pi-cards > div { padding:18px; border-radius:12px; background:#f5f7fb; }
+.pi-cards p { font-size:14px; }
+.pi-notice { display:flex; align-items:flex-start; gap:12px; margin-top:22px; padding:18px 20px; border:1px solid #ead9ae; border-radius:12px; background:#fff9eb; color:#795b1b; }
+.pi-notice svg { flex:none; margin-top:3px; }
+.pi-notice p { color:#6e5727; font-size:14px; line-height:1.65; }
+.pi-contact-status { display:flex; align-items:center; gap:14px; margin-top:20px; padding:16px; border-radius:12px; background:#f5f7fb; color:var(--pi-navy); }
+.pi-contact-status > div { display:flex; flex-direction:column; gap:4px; }
+.pi-contact-status span { color:var(--pi-muted); font-size:14px; }
+.pi-updated { margin:0 0 18px; color:var(--pi-muted); font-size:13px; font-weight:650; }
+.pi-back { padding-top:16px; }
+.pi-back a { display:inline-flex; align-items:center; gap:8px; color:var(--pi-blue); font-size:14px; font-weight:700; }
+.pi-footer { padding:24px 0; color:rgba(255,255,255,.75); background:var(--pi-navy); }
+.pi-footer .pi-container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; }
+.pi-footer .pi-container > div { display:flex; gap:18px; flex-wrap:wrap; }
+@media(max-width:720px) {
+ .pi-header { align-items:flex-start; flex-direction:column; padding:14px 20px; gap:14px; }
+ .pi-header nav { width:100%; gap:16px; flex-wrap:wrap; font-size:13px; }
+ .pi-hero { padding:48px 0; }
+ .pi-content { padding-top:26px; }
+ .pi-panel { padding:21px; }
+ .pi-cards { grid-template-columns:1fr; }
+ .pi-footer .pi-container { align-items:flex-start; flex-direction:column; }
+}

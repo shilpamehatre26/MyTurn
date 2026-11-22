@@ -1,0 +1,407 @@
+﻿.page-center { min-height: 30vh; display: grid; place-items: center; }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--brand);
+  border-radius: 50%; animation: spin .8s linear infinite; display: inline-block; }
+.btn .spinner { width: 16px; height: 16px; border-color: rgba(255,255,255,.35); border-top-color: currentColor; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.5s; } }
+.btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px; }
+.auth-card { width: min(440px, 100%); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 20px; box-shadow: var(--shadow); padding: 32px; }
+.auth-card-wide { width: min(620px, 100%); }
+.auth-card h1 { font-size: 26px; margin: 22px 0 6px; }
+.auth-sub { color: var(--muted); margin-bottom: 24px; }
+.auth-foot { margin-top: 22px; font-size: 14px; color: var(--muted); text-align: center; }
+.auth-foot a { color: var(--brand); font-weight: 600; }
+
+.form { display: grid; gap: 16px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.input { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font: inherit; }
+.input:disabled { opacity: .65; }
+.input[aria-invalid="true"] { border-color: #e5484d; }
+.field-error { color: #e5484d; font-size: 13px; margin-top: 5px; }
+.hint { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.alert { padding: 11px 14px; border-radius: 10px; font-size: 14px; border: 1px solid; }
+.alert-error { color: #e5484d; border-color: color-mix(in srgb, #e5484d 40%, transparent); background: color-mix(in srgb, #e5484d 10%, transparent); }
+.alert-ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+
+.app-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.app-header-inner { width: min(1120px, 100% - 48px); margin-inline: auto; min-height: 64px;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding-block: 8px; }
+.app-nav { display: flex; gap: 4px; flex: 1; }
+.app-nav a { padding: 8px 12px; border-radius: 8px; color: var(--muted); font-weight: 500; font-size: 15px; }
+.app-nav a:hover { color: var(--ink); }
+.app-nav a.active { color: var(--ink); background: var(--brand-soft); }
+.app-user { display: flex; align-items: center; gap: 10px; }
+.app-user-name { font-weight: 600; font-size: 14px; }
+.role-badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand); text-transform: capitalize; }
+.app-main { width: min(960px, 100% - 48px); margin: 32px auto 64px; }
+.page-title { font-size: 30px; font-weight: 800; }
+.page-sub { color: var(--muted); margin: 6px 0 24px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.panel-title { font-size: 18px; margin-bottom: 16px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.fact { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg); }
+.fact span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
+.fact b { font-size: 15.5px; }
+.empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 32px; text-align: center; color: var(--muted); }
+.empty strong { color: var(--ink); }
+
+@media (max-width: 640px) {
+  .row2 { grid-template-columns: 1fr; }
+  .auth-card { padding: 24px; }
+  .app-user-name { display: none; }
+}
+
+/* =========================================================
+   MyTurn - Student Registration Page Polish
+   Scoped styles: registration page only
+========================================================= */
+
+.auth-page {
+  background:
+    radial-gradient(ellipse at top, var(--brand-soft), transparent 58%),
+    var(--bg);
+  padding: 40px 18px;
+}
+
+.auth-card.auth-card-wide {
+  width: min(680px, 100%);
+  padding: clamp(25px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 18px 55px rgba(20, 35, 65, 0.09);
+}
+
+.auth-card-wide h1 {
+  margin: 25px 0 8px;
+  font-size: clamp(25px, 3vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+}
+
+.auth-card-wide .auth-sub {
+  margin-bottom: 28px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.auth-card-wide .form {
+  display: grid;
+  gap: 20px;
+}
+
+.auth-card-wide .row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.auth-card-wide .field {
+  min-width: 0;
+}
+
+.auth-card-wide .field label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.auth-card-wide .input {
+  width: 100%;
+  min-height: 47px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.auth-card-wide .input:hover {
+  border-color: var(--brand);
+}
+
+.auth-card-wide .input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.auth-card-wide .input[aria-invalid="true"] {
+  border-color: #e5484d;
+}
+
+.auth-card-wide .field-error {
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+.auth-card-wide .hint {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.auth-card-wide .alert {
+  border-radius: 11px;
+  line-height: 1.5;
+}
+
+.auth-card-wide .btn-primary {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 4px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(67, 56, 202, 0.13);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-card-wide .btn-primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
+}
+
+.auth-card-wide .btn-primary:focus-visible {
+  outline: 3px solid var(--brand-soft);
+  outline-offset: 3px;
+}
+
+.auth-card-wide .auth-foot {
+  margin-top: 26px;
+  line-height: 1.6;
+}
+
+.auth-card-wide .auth-foot a {
+  text-decoration: none;
+}
+
+.auth-card-wide .auth-foot a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .auth-page {
+    padding: 22px 13px;
+    place-items: start center;
+  }
+
+  .auth-card.auth-card-wide {
+    padding: 25px 19px;
+    border-radius: 17px;
+  }
+
+  .auth-card-wide h1 {
+    margin-top: 22px;
+  }
+
+  .auth-card-wide .row2 {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .auth-card-wide .form {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card-wide .input,
+  .auth-card-wide .btn-primary {
+    transition: none;
+  }
+
+  .auth-card-wide .btn-primary:not(:disabled):hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================================
+   STUDENT LIVE QUEUE STYLES
+   Uses the existing MyTurn theme and design variables
+========================================================= */
+
+.student-live-queue {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.student-live-queue .toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.student-live-queue .page-title {
+  color: var(--ink);
+  letter-spacing: -0.7px;
+}
+
+.student-live-queue .page-sub {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.student-live-queue .toolbar .page-sub {
+  margin-bottom: 0;
+}
+
+.student-live-queue .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.student-live-queue .panel {
+  min-width: 0;
+}
+
+.student-live-queue .field {
+  width: 100%;
+  max-width: 480px;
+}
+
+.student-live-queue .field label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.student-live-queue .input {
+  min-height: 44px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-live-queue .input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.student-live-queue .facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.student-live-queue .fact b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.student-live-queue .fact:last-child b {
+  color: var(--brand);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.student-live-queue .panel-title {
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.student-live-queue .panel > .page-sub {
+  margin: 0 0 18px;
+  font-size: 13px;
+}
+
+.student-live-queue .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.student-live-queue .table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  text-align: left;
+  background: var(--surface);
+}
+
+.student-live-queue .table th {
+  padding: 14px 18px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.student-live-queue .table td {
+  padding: 15px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.student-live-queue .table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.student-live-queue .table tbody tr:hover {
+  background: var(--bg);
+}
+
+.student-live-queue .table td strong {
+  color: var(--brand);
+}
+
+.student-live-queue .empty {
+  background: var(--surface);
+  line-height: 1.6;
+}
+
+.student-live-queue .empty p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.student-live-queue .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .student-live-queue .toolbar {
+    align-items: stretch;
+  }
+
+  .student-live-queue .actions {
+    justify-content: space-between;
+  }
+
+  .student-live-queue .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .student-live-queue .panel {
+    padding: 18px;
+  }
+
+  .student-live-queue .table th,
+  .student-live-queue .table td {
+    padding: 12px 14px;
+  }
+}
+
