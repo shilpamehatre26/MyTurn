@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../../api/client";
 import { LiveBadge } from "../../components/LiveBadge";
 import { StatusPill } from "../../components/StatusPill";
@@ -110,7 +110,7 @@ export default function StaffDashboard() {
 
 
   async function recallCurrentToken() {
-    if (!current || !counter || counter.status !== "open" || current.status !== "called") return;
+    if (!current || !counter || counter.status !== "open" || !["called", "verified"].includes(current.status)) return;
 
     setBusy("recall");
     setMsg(null);
@@ -336,7 +336,7 @@ export default function StaffDashboard() {
                   type="button"
                   className="btn btn-primary"
                   onClick={() => setVerifyOpen(true)}
-                  disabled={busy !== null || counter.status !== "open" || !current || current.status !== "called"}
+                  disabled={busy !== null || counter.status !== "open" || !current || !["called", "verified"].includes(current.status)}
                 >
                   Verify
                 </button>
@@ -345,7 +345,7 @@ export default function StaffDashboard() {
                   type="button"
                   className="btn btn-primary"
                   onClick={recallCurrentToken}
-                  disabled={busy !== null || counter.status !== "open" || !current || current.status !== "called"}
+                  disabled={busy !== null || counter.status !== "open" || !current || !["called", "verified"].includes(current.status)}
                 >
                   {busy === "recall" ? "Recalling..." : "Recall"}
                 </button>
@@ -354,7 +354,7 @@ export default function StaffDashboard() {
                   type="button"
                   className="btn btn-primary"
                   onClick={() => updateCurrentToken("complete")}
-                  disabled={busy !== null || counter.status !== "open" || !current || current.status !== "serving"}
+                  disabled={busy !== null || counter.status !== "open" || !current || !["serving", "verified"].includes(current.status)}
                 >
                   {busy === "complete" ? "Completing..." : "Complete"}
                 </button>
@@ -363,7 +363,7 @@ export default function StaffDashboard() {
                   type="button"
                   className="btn btn-primary"
                   onClick={() => updateCurrentToken("skip")}
-                  disabled={busy !== null || counter.status !== "open" || !current || !["waiting", "called"].includes(current.status)}
+                  disabled={busy !== null || counter.status !== "open" || !current || !["waiting", "called", "verified"].includes(current.status)}
                 >
                   {busy === "skip" ? "Skipping..." : "Skip"}
                 </button>
@@ -493,6 +493,7 @@ export default function StaffDashboard() {
     </div>
   );
 }
+
 
 
 

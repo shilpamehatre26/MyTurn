@@ -1,4 +1,4 @@
-﻿import { CalendarPlus, ClipboardList, Bell, ArrowRight} from "lucide-react";
+import { CalendarPlus, ClipboardList, Bell, ArrowRight} from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
@@ -92,7 +92,7 @@ export default function RoleHome() {
       <section className="student-welcome-banner">
         <div className="student-welcome-content">
           <span className="student-eyebrow student-welcome-eyebrow">
-            MYTURN ï¿½ STUDENT PORTAL
+            MYTURN – STUDENT PORTAL
           </span>
 
           <span className="student-college-name">
@@ -106,7 +106,7 @@ export default function RoleHome() {
           </h1>
 
           <p>
-            Your college services, queue bookings and updates ï¿½
+            Your college services, queue bookings and updates –
             all in one place. Book your token and make your
             campus visits simpler.
           </p>

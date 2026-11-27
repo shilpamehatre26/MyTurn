@@ -96,11 +96,11 @@ const [scanning, setScanning] = useState(false);
                 <TokenActions
                   token={res.token}
                   departmentId={activeDepartmentId}
-                  onDone={(m) => {
+                  onDone={(m, nextStatus) => {
                     setRes((current) => {
                       if (!current?.token) return current;
 
-                      const nextStatus =
+                      const guessedStatus =
                         current.token.status === "verified" ? "serving" :
                         current.token.status === "serving" ? "completed" :
                         current.token.status;
@@ -108,7 +108,7 @@ const [scanning, setScanning] = useState(false);
                       return {
                         ...current,
                         message: m,
-                        token: { ...current.token, status: nextStatus },
+                        token: { ...current.token, status: nextStatus ?? guessedStatus },
                       };
                     });
                     onMessage("ok", m);
@@ -126,3 +126,4 @@ const [scanning, setScanning] = useState(false);
     </section>
   );
 }
+

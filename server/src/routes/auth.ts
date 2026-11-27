@@ -14,14 +14,14 @@ const limiter = rateLimit({
 });
 
 const router = Router();
-const smsLimiter = rateLimit({
+const registrationOtpLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 5,
+  limit: 100,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: "Too many verification requests. Please try again later." },
 });
-router.post("/register/request-otp", smsLimiter, validate(registrationOtpRequestSchema), requestRegistrationOtp);
+router.post("/register/request-otp", registrationOtpLimiter, validate(registrationOtpRequestSchema), requestRegistrationOtp);
 router.post("/register/verify-otp", limiter, validate(registrationOtpVerifySchema), verifyRegistrationOtp);
 router.post("/login", limiter, validate(loginSchema), login);
 router.get("/me", requireAuth, me);

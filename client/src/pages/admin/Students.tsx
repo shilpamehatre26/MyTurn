@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "../../api/client";
@@ -242,10 +242,10 @@ export default function AdminStudents() {
                       </td>
                       <td>
                         <span className="cs-employee-code">
-                          {student.rollNumber || "â€”"}
+                          {student.rollNumber || "—"}
                         </span>
                       </td>
-                      <td>{student.course || "â€”"}</td>
+                      <td>{student.course || "—"}</td>
                       <td>
   {student.yearOfStudy === 1
     ? "First Year"
@@ -282,7 +282,7 @@ export default function AdminStudents() {
             <div className="cs-pagination">
               <span>
                 Page <strong>{page}</strong> of <strong>{totalPages}</strong>
-                <span className="cs-pagination-muted"> Â· {total} students</span>
+                <span className="cs-pagination-muted"> · {total} students</span>
               </span>
 
               <div className="cs-pagination-actions">
@@ -323,7 +323,7 @@ export default function AdminStudents() {
             className="cs-confirm-modal"
           >
             <div className={`cs-modal-icon ${pending.activate ? "modal-activate" : "modal-deactivate"}`}>
-              {pending.activate ? "âœ“" : "!"}
+              {pending.activate ? "✓" : "!"}
             </div>
 
             <div className="cs-eyebrow">ACCOUNT ACCESS</div>

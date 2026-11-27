@@ -1,4 +1,4 @@
-export interface EmailContent {
+﻿export interface EmailContent {
   subject: string;
   text: string;
   html: string;
@@ -7,12 +7,14 @@ export interface EmailContent {
 const BRAND = "Meridian College of Technology, Mumbai";
 
 const EMAIL_SUBJECTS: Record<string, string> = {
-  "auth.registered": "Welcome to Meridian College – Your MyTurn Account Is Ready",
-  "token.booked": "MyTurn Booking Confirmed – Meridian College",
-  "token.near": "Your MyTurn Turn Is Approaching – Meridian College",
-  "token.called": "It's Your Turn! – Meridian College MyTurn",
-  "token.skipped": "Your MyTurn Token Was Skipped – Meridian College",
-  "token.completed": "Service Completed – Meridian College MyTurn",
+  "auth.registered": "Welcome to Meridian College â€“ Your MyTurn Account Is Ready",
+  "token.booked": "MyTurn Booking Confirmed â€“ Meridian College",
+  "token.near": "Your MyTurn Turn Is Approaching â€“ Meridian College",
+  "token.called": "It's Your Turn! - Meridian College MyTurn",
+  "token.recalled": "Reminder: Your MyTurn Token Was Recalled - Meridian College",
+  "token.cancelled": "Your MyTurn Token Was Cancelled - Meridian College",
+  "token.skipped": "Your MyTurn Token Was Skipped â€“ Meridian College",
+  "token.completed": "Service Completed â€“ Meridian College MyTurn",
 };
 
 function escapeHtml(value: string): string {

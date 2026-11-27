@@ -1,4 +1,4 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { pool, withTransaction } from "../db/pool";
 import { logAudit } from "../services/audit";
@@ -91,28 +91,25 @@ export const requestRegistrationOtp = asyncHandler(async (req, res) => {
     emailPromise,
   ]);
 
-  const smsSent = smsResult.status === "fulfilled";
   const emailSent = emailResult.status === "fulfilled";
 
-  if (!smsSent && !emailSent) {
+  if (!emailSent) {
     await pool.query(
       "DELETE FROM pending_student_registrations WHERE phone = $1 AND otp_hash = $2",
       [phone, otpDigest(phone, otp)]
     );
 
-    console.error("Registration OTP delivery failed:", {
-      sms: smsResult.status === "rejected" ? smsResult.reason : undefined,
+    console.error("Registration OTP email delivery failed:", {
       email: emailResult.status === "rejected" ? emailResult.reason : undefined,
+      sms: smsResult.status === "rejected" ? smsResult.reason : undefined,
     });
 
-    throw new HttpError(503, "We could not send your verification code by SMS or email. Please try again later.");
+    throw new HttpError(503, "We could not send the verification code to your email address. Please try again later.");
   }
 
-  const message = smsSent && emailSent
-    ? "Verification code sent to your mobile number and email address. It expires in 5 minutes."
-    : smsSent
-      ? "Verification code sent by SMS. Email delivery was unsuccessful. It expires in 5 minutes."
-      : "Verification code sent by email. SMS delivery was unsuccessful. It expires in 5 minutes.";
+  // Email is the registration verification channel. SMS delivery remains enabled
+  // as an additional notification and does not control whether registration can proceed.
+  const message = "A 6-digit verification code has been sent to your registered email address. It expires in 5 minutes.";
 
   res.status(200).json({
     message,

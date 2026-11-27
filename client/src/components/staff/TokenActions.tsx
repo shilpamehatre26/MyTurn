@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { api } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import type { QueueToken } from "../../types/queue";
@@ -6,7 +6,7 @@ import { firstError } from "../../utils/errors";
 
 interface Props {
   token: Pick<QueueToken, "id" | "label" | "status" | "priority">;
-  onDone: (message: string) => void;
+  onDone: (message: string, nextStatus?: QueueToken["status"]) => void;
   onError: (message: string) => void;
   departmentId?: string;
 }
@@ -27,10 +27,10 @@ export function TokenActions({ token, onDone, onError, departmentId }: Props) {
     setBusy(key);
     try {
       const url = `/queue/tokens/${token.id}/${path}?departmentId=${encodeURIComponent(activeDepartmentId)}`;
-      await api(url, { method: "POST", body });
+      const result = await api<{ token: QueueToken }>(url, { method: "POST", body });
       setCancelling(false);
       setReason("");
-      onDone(okText);
+      onDone(okText, result.token.status);
     } catch (e) {
       onError(firstError(e));
     } finally {
@@ -57,7 +57,7 @@ export function TokenActions({ token, onDone, onError, departmentId }: Props) {
 
   return (
     <div className="actions-compact">
-      {s === "called" && (
+      {(s === "called" || s === "verified") && (
         <>
           <button className="btn btn-ghost btn-sm" disabled={off} onClick={() => run("recall", "recall", {}, `${token.label} recalled.`)}>Recall</button>
           <button className="btn btn-ghost btn-sm" disabled={off} onClick={() => run("noshow", "no-show", {}, `${token.label} marked as no-show.`)}>No-show</button>
@@ -66,7 +66,7 @@ export function TokenActions({ token, onDone, onError, departmentId }: Props) {
       {s === "verified" && (
         <button className="btn btn-primary btn-sm" disabled={off} onClick={() => run("serve", "serve", {}, `${token.label} is now In Progress.`)}>Start Service</button>
       )}
-      {s === "serving" && (
+      {(s === "verified" || s === "serving") && (
         <button className="btn btn-primary btn-sm" disabled={off} onClick={() => run("complete", "complete", {}, `${token.label} completed.`)}>Complete</button>
       )}
       {s === "waiting" && (
@@ -78,7 +78,7 @@ export function TokenActions({ token, onDone, onError, departmentId }: Props) {
           {token.priority === "priority" ? "Remove priority" : "Priority"}
         </button>
       )}
-      {(s === "waiting" || s === "called") && (
+      {(s === "waiting" || s === "called" || s === "verified") && (
         <>
           <button className="btn btn-ghost btn-sm" disabled={off} onClick={() => run("skip", "skip", {}, `${token.label} skipped.`)}>Skip</button>
           <button className="btn btn-danger btn-sm" disabled={off} onClick={() => setCancelling(true)}>Cancel</button>
@@ -87,3 +87,4 @@ export function TokenActions({ token, onDone, onError, departmentId }: Props) {
     </div>
   );
 }
+

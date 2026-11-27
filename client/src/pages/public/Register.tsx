@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -159,7 +159,12 @@ export default function Register() {
     };
 
   function handleCollegeSearch(value: string) {
-    if (otpSent) { setOtpSent(false); setOtp(""); setOtpMessage(""); }
+    if (otpSent) {
+      setOtpSent(false);
+      setOtp("");
+      setOtpMessage("");
+    }
+
     setCollegeSearch(value);
     setCollegeOpen(true);
 
@@ -172,7 +177,12 @@ export default function Register() {
   }
 
   function selectCollege(college: College) {
-    if (otpSent) { setOtpSent(false); setOtp(""); setOtpMessage(""); }
+    if (otpSent) {
+      setOtpSent(false);
+      setOtp("");
+      setOtpMessage("");
+    }
+
     setForm((current) => ({
       ...current,
       collegeId: college.id,
@@ -185,7 +195,12 @@ export default function Register() {
   }
 
   function onCourseChange(event: ChangeEvent<HTMLSelectElement>) {
-    if (otpSent) { setOtpSent(false); setOtp(""); setOtpMessage(""); }
+    if (otpSent) {
+      setOtpSent(false);
+      setOtp("");
+      setOtpMessage("");
+    }
+
     const value = event.target.value;
 
     setForm((current) => ({
@@ -231,7 +246,10 @@ export default function Register() {
     const normalizedPhone = phone.replace(/[\s()-]/g, "");
     const indianPhone = normalizedPhone.startsWith("+91")
       ? normalizedPhone
-      : normalizedPhone.length === 10 ? `+91${normalizedPhone}` : normalizedPhone;
+      : normalizedPhone.length === 10
+        ? `+91${normalizedPhone}`
+        : normalizedPhone;
+
     if (!phone) {
       found.phone = "Enter your mobile number";
     } else if (!/^\+91[6-9]\d{9}$/.test(indianPhone)) {
@@ -290,21 +308,31 @@ export default function Register() {
     if (!otpSent) {
       const found = validate();
       setErrors(found);
+
       if (Object.keys(found).length > 0) {
         focusFirstError(found);
         return;
       }
-} else if (!/^\d{6}$/.test(otp)) {
-      setFormError("Enter the 6-digit verification code sent by SMS or email.");
+    } else if (!/^\d{6}$/.test(otp)) {
+      setFormError(
+        "Enter the 6-digit verification code sent to your email address."
+      );
       return;
     }
 
     setBusy(true);
+
     try {
       const phoneDigits = form.phone.replace(/\D/g, "");
-      const phone = form.phone.trim().startsWith("+") ? `+${phoneDigits}` : `+91${phoneDigits}`;
+      const phone = form.phone.trim().startsWith("+")
+        ? `+${phoneDigits}`
+        : `+91${phoneDigits}`;
+
       if (!otpSent) {
-        const response = await api<{ message: string; expiresInSeconds: number }>("/auth/register/request-otp", {
+        const response = await api<{
+          message: string;
+          expiresInSeconds: number;
+        }>("/auth/register/request-otp", {
           method: "POST",
           body: {
             collegeId: form.collegeId,
@@ -317,17 +345,22 @@ export default function Register() {
             yearOfStudy: Number(form.yearOfStudy),
           },
         });
+
         setOtpSent(true);
         setOtpMessage(response.message);
         setResendSeconds(60);
       } else {
-        const response = await api<{ token: string; user: import("../../types").User }>("/auth/register/verify-otp", {
+        const response = await api<{
+          token: string;
+          user: import("../../types").User;
+        }>("/auth/register/verify-otp", {
           method: "POST",
           body: {
             phone,
             otp,
           },
         });
+
         tokenStore.set(response.token);
         sessionStorage.setItem("myturn_new_registration", "1");
         setUser(response.user);
@@ -335,18 +368,27 @@ export default function Register() {
       }
     } catch (error) {
       if (error instanceof ApiError) {
-        const serverErrors: FormErrors = { ...(error.fieldErrors ?? {}) };
+        const serverErrors: FormErrors = {
+          ...(error.fieldErrors ?? {}),
+        };
+
         setErrors(serverErrors);
         setFormError(error.message);
-        if (Object.keys(serverErrors).length) focusFirstError(serverErrors);
+
+        if (Object.keys(serverErrors).length) {
+          focusFirstError(serverErrors);
+        }
       } else {
-        setFormError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+        setFormError(
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again."
+        );
       }
     } finally {
       setBusy(false);
     }
   }
-
 
   async function resendOtp() {
     if (busy || resendSeconds > 0 || !otpSent) return;
@@ -382,7 +424,9 @@ export default function Register() {
       setResendSeconds(60);
     } catch (error) {
       setFormError(
-        error instanceof Error ? error.message : "Could not resend the verification code."
+        error instanceof Error
+          ? error.message
+          : "Could not resend the verification code."
       );
     } finally {
       setBusy(false);
@@ -401,8 +445,12 @@ export default function Register() {
     <div className="auth-page register-page">
       <div className="reg-layout">
         <aside className="reg-brand-panel">
-          <Link to="/" className="login-college-brand" aria-label="Meridian College of Technology home">
-<svg
+          <Link
+            to="/"
+            className="login-college-brand"
+            aria-label="Meridian College of Technology home"
+          >
+            <svg
               width={44}
               height={44}
               viewBox="0 0 48 48"
@@ -410,14 +458,30 @@ export default function Register() {
               aria-label="Meridian College of Technology emblem"
               className="crest"
             >
-              <path d="M24 3 42 9v14c0 11-7.6 18.4-18 22C13.6 41.4 6 34 6 23V9z" fill="var(--lp-navy)" />
-              <path d="M24 3 42 9v14c0 11-7.6 18.4-18 22C13.6 41.4 6 34 6 23V9z" fill="none" stroke="var(--lp-gold)" strokeWidth="2" />
-              <path d="M14 32V16l10 11 10-11v16" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M24 3 42 9v14c0 11-7.6 18.4-18 22C13.6 41.4 6 34 6 23V9z"
+                fill="var(--lp-navy)"
+              />
+              <path
+                d="M24 3 42 9v14c0 11-7.6 18.4-18 22C13.6 41.4 6 34 6 23V9z"
+                fill="none"
+                stroke="var(--lp-gold)"
+                strokeWidth="2"
+              />
+              <path
+                d="M14 32V16l10 11 10-11v16"
+                fill="none"
+                stroke="#fff"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
               <circle cx="24" cy="12" r="2" fill="var(--lp-gold)" />
             </svg>
+
             <span className="login-college-name">
               <strong>Meridian College of Technology</strong>
-              <span>Mumbai Â· Queue Portal</span>
+              <span>Mumbai · Queue Portal</span>
             </span>
           </Link>
 
@@ -431,7 +495,7 @@ export default function Register() {
             <p>
               MyTurn provides a streamlined platform to access institutional
               services, schedule visits, manage queue tokens and receive
-              real-time updates â€” all in one place.
+              real-time updates — all in one place.
             </p>
           </div>
 
@@ -839,19 +903,53 @@ export default function Register() {
                 </ul>
               </section>
 
-              <section className="reg-section" aria-labelledby="reg-sms-h">
-                <h2 id="reg-sms-h" className="reg-section-title">Mobile and email verification</h2>
+              <section
+                className="reg-section"
+                aria-labelledby="reg-sms-h"
+              >
+                <h2 id="reg-sms-h" className="reg-section-title">
+                  Email verification
+                </h2>
+
                 <p className="reg-sms-disclosure">
-                  MyTurn sends a 6-digit verification code to your registered mobile number and email address.
-                  It expires after 5 minutes.
+                  MyTurn sends a 6-digit verification code to your registered email
+                  address. It expires after 5 minutes.
                 </p>
-                {otpMessage && <p className="reg-sms-status" role="status">{otpMessage}</p>}
+
+                {otpMessage && (
+                  <p className="reg-sms-status" role="status">
+                    {otpMessage}
+                  </p>
+                )}
+
                 {otpSent && (
                   <>
-                    <Field label="6-digit verification code" htmlFor="registrationOtp">
-                      <input id="registrationOtp" className="input" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Enter verification code" />
+                    <Field
+                      label="6-digit verification code"
+                      htmlFor="registrationOtp"
+                    >
+                      <input
+                        id="registrationOtp"
+                        className="input"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={6}
+                        value={otp}
+                        onChange={(event) =>
+                          setOtp(
+                            event.target.value.replace(/\D/g, "").slice(0, 6)
+                          )
+                        }
+                        placeholder="Enter verification code"
+                      />
                     </Field>
-                    <p className="reg-sms-disclosure">The code expires in 5 minutes. You can request another code after the 60-second resend interval.</p>
+
+                    <p className="reg-sms-disclosure">
+                      The code expires in 5 minutes. You can request another
+                      code after the 60-second resend interval.
+                    </p>
+
                     <button
                       type="button"
                       className="reg-otp-reset"
@@ -862,12 +960,26 @@ export default function Register() {
                         ? `Resend code in ${resendSeconds}s`
                         : "Resend verification code"}
                     </button>
-                    <button type="button" className="reg-otp-reset" onClick={() => { setOtpSent(false); setOtp(""); setOtpMessage(""); }} disabled={busy}>
-                      Change registration details / number
+
+                    <button
+                      type="button"
+                      className="reg-otp-reset"
+                      onClick={() => {
+                        setOtpSent(false);
+                        setOtp("");
+                        setOtpMessage("");
+                      }}
+                      disabled={busy}
+                    >
+                      Change registration details
                     </button>
                   </>
                 )}
-                <p className="reg-sms-links"><Link to="/privacy-policy">Privacy Policy</Link> <Link to="/terms-of-service">Terms of Service</Link></p>
+
+                <p className="reg-sms-links">
+                  <Link to="/privacy-policy">Privacy Policy</Link>{" "}
+                  <Link to="/terms-of-service">Terms of Service</Link>
+                </p>
               </section>
 
               <button
@@ -876,7 +988,11 @@ export default function Register() {
                 disabled={busy}
               >
                 {busy ? (
-                  <Spinner label={otpSent ? "Verifying code" : "Sending verification code"} />
+                  <Spinner
+                    label={
+                      otpSent ? "Verifying code" : "Sending verification code"
+                    }
+                  />
                 ) : otpSent ? (
                   "Verify code & create account"
                 ) : (
@@ -894,12 +1010,3 @@ export default function Register() {
     </div>
   );
 }
-
-
-
-
-
-
-
-
-

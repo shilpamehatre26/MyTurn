@@ -1,13 +1,10 @@
-
+﻿
 import {
   CloudWatchLogsClient,
   PutLogEventsCommand,
 } from "@aws-sdk/client-cloudwatch-logs";
-import { fromLoginCredentials } from "@aws-sdk/credential-providers";
-
 const client = new CloudWatchLogsClient({
   region: "ap-south-1",
-  credentials: fromLoginCredentials(),
 });
 
 const LOG_GROUP = "/myturn/application";
@@ -39,3 +36,4 @@ export async function cloudwatchLog(
     console.error("CloudWatch logging failed:", error);
   }
 }
+

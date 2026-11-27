@@ -1,9 +1,7 @@
-import {
+﻿import {
   SESClient,
   SendEmailCommand,
 } from "@aws-sdk/client-ses";
-import { fromLoginCredentials } from "@aws-sdk/credential-providers";
-
 export interface Mail {
   to: string;
   subject: string;
@@ -26,11 +24,17 @@ class ConsoleMailer implements Mailer {
 class SesMailer implements Mailer {
   private client = new SESClient({
     region: process.env.AWS_REGION || "ap-south-1",
-    credentials: fromLoginCredentials(),
   });
 
   async send(mail: Mail): Promise<void> {
     const sender = process.env.SES_FROM_EMAIL;
+
+    console.log("[MYTURN SES CHECK]", {
+      sender,
+      recipient: mail.to,
+      emailMode: process.env.EMAIL_MODE,
+      region: process.env.AWS_REGION,
+    });
 
     if (!sender) {
       throw new Error("SES_FROM_EMAIL is not configured");
@@ -77,7 +81,11 @@ export const EMAIL_TYPES = new Set([
   "token.booked",
   "token.near",
   "token.called",
+  "token.recalled",
+  "token.cancelled",
   "token.skipped",
   "token.completed",
 ]);
+
+
 

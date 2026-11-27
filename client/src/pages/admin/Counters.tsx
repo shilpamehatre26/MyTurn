@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api/client";
@@ -508,7 +508,7 @@ export default function Counters() {
                   <h3>Add a counter</h3>
                   <p>Create a service counter for the selected department.</p>
                 </div>
-                <button type="button" className="cs-modal-close" onClick={() => setShowAddCounter(false)}>Ãƒâ€”</button>
+                <button type="button" className="cs-modal-close" onClick={() => setShowAddCounter(false)}>×</button>
               </div>
               <input
                 className="cs-input"

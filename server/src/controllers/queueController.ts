@@ -265,7 +265,7 @@ const makeTransition = (cfg: Transition) =>
   });
 
 export const recall = makeTransition({
-  action: "recall", verb: "recall", from: ["called"], to: "called", set: "called_at = now()",
+  action: "recall", verb: "recall", from: ["called", "verified"], to: "called", set: "called_at = now()",
   note: "Student recalled",
   notification: ({ label, counter }) => ({
     type: "token.recalled", title: "Reminder: you were called",
@@ -279,7 +279,7 @@ export const serve = makeTransition({
 });
 
 export const complete = makeTransition({
-  action: "complete", verb: "complete", from: ["serving"], to: "completed",
+  action: "complete", verb: "complete", from: ["verified", "serving"], to: "completed",
   set: "started_at = COALESCE(started_at, now()), completed_at = now()",
   note: "Completed",
   notification: ({ label }) => ({
@@ -289,7 +289,7 @@ export const complete = makeTransition({
 });
 
 export const skip = makeTransition({
-  action: "skip", verb: "skip", from: ["waiting", "called"], to: "skipped",
+  action: "skip", verb: "skip", from: ["waiting", "called", "verified"], to: "skipped",
   note: "Skipped by staff",
   notification: ({ label }) => ({
     type: "token.skipped", title: "Token skipped",
@@ -528,3 +528,4 @@ export const studentLiveQueue = asyncHandler(async (req, res) => {
     })),
   });
 });
+

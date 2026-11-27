@@ -209,7 +209,7 @@ export default function StudentDepartments() {
       </div>
       {departments.length === 0 ? (
         <div className="student-dept-empty">
-          <div className="student-dept-empty-icon">â–¤</div>
+          <div className="student-dept-empty-icon">◇</div>
           <h3>No departments available</h3>
           <p>Please check again later. Departments will appear here when available.</p>
         </div>

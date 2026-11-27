@@ -1,4 +1,4 @@
-﻿.app-nav { flex-wrap: wrap; }
+.app-nav { flex-wrap: wrap; }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .toolbar h2 { font-size: 18px; }
 .stack { display: grid; gap: 20px; }
@@ -891,7 +891,7 @@
 
 
 /* =========================================================
-   MERIDIAN ADMIN THEME ï¿½ inspired by the public landing page
+   MERIDIAN ADMIN THEME - inspired by the public landing page
    Scoped to Admin only; student and staff layouts are unchanged.
    ========================================================= */
 

@@ -160,3 +160,18 @@ server/*.ps1
 **/*before-final-polish*
 
 server/test-rds.ts
+
+# MyTurn GitHub source cleanup
+*.zip
+/MyTurn-v10-stage/
+/server/public/
+/client/myturn-db-update.json
+/client/ses-sender-setting.json
+/MyTurn-SES-Policy.json
+/eb-*.json
+/https-redirect.json
+/route53-alias.json
+
+# Allow safe example environment templates
+!.env.example
+!**/.env.example
